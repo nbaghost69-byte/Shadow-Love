@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Game Hub 🎮</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to right,#141e30,#243b55);
+    color:white;
+    text-align:center;
+}
+h1{margin-top:20px;}
+.section{margin:40px auto; padding:20px; max-width:500px; background:rgba(255,255,255,0.1); border-radius:15px;}
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:10px;
+}
+#scoreGame button{background:#00c9a7;}
+#guessGame button{background:#ff9671;}
+#moveBox{
+    width:50px;
+    height:50px;
+    background:red;
+    position:relative;
+    margin:20px auto;
+}
+</style>
+</head>
+<body><h1>🎮 Welcome to My Game Hub</h1><div class="section" id="scoreGame">
+<h2>Click Score Game</h2>
+<p>Score: <span id="score">0</span></p>
+<button onclick="addScore()">Click Me!</button>
+</div><div class="section" id="guessGame">
+<h2>Guess the Number (1-5)</h2>
+<input type="number" id="guess" min="1" max="5">
+<br>
+<button onclick="checkGuess()">Check</button>
+<p id="result"></p>
+</div><div class="section">
+<h2>Move the Box</h2>
+<p>Use Arrow Keys ⬅️➡️</p>
+<div id="moveBox"></div>
+</div><script>
+let score=0;
+function addScore(){
+    score++;
+    document.getElementById("score").innerText=score;
+}
+
+function checkGuess(){
+    let random=Math.floor(Math.random()*5)+1;
+    let userGuess=document.getElementById("guess").value;
+    if(userGuess==random){
+        document.getElementById("result").innerText="Correct! 🎉";
+    }else{
+        document.getElementById("result").innerText="Wrong! Number was "+random;
+    }
+}
+
+let box=document.getElementById("moveBox");
+let position=0;
+document.addEventListener("keydown",function(event){
+    if(event.key=="ArrowRight"){position+=10;}
+    if(event.key=="ArrowLeft"){position-=10;}
+    box.style.left=position+"px";
+});
+</script></body>
+</html>
